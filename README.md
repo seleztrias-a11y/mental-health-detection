@@ -12,7 +12,6 @@ A simple web app using machine learning and deep learning to screen mental healt
 ## 3. Dataset Collection
 - **File:** `Mental Health Dataset.csv` (~292,000 rows, 29.6 MB)
 - **Target:** Binary classification (`No` / `Yes`)
-- **Test Set Size:** 18,818 rows (`9,859` No, `8,959` Yes)
 
 ## 4. Deep Learning & ML Models Used
 This project uses two models trained on the same dataset:
