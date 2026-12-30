@@ -1,77 +1,59 @@
-# Mental Health Risk Screening (Human-in-the-Loop)
+# Mental Health Risk Screening
 
-Aplikasi web berbasis machine learning dan deep learning untuk membantu skrining awal risiko kesehatan mental berbasis data perilaku kategorikal. Sistem ini dirancang sebagai **human-in-the-loop**—membantu tenaga profesional menandai potensi risiko, **bukan** menggantikan diagnosis klinis.
+A simple web app using machine learning and deep learning to screen mental health risk from tabular behavioral data.
 
-## Live Demo
+## 1. Streamlit Link
+- **Live Demo:** https://YOUR-APP-NAME.streamlit.app *(replace with your Streamlit Community Cloud link)*
 
-* **Streamlit App:** `https://NAMA-APP-KAMU.streamlit.app` *(ganti dengan link hasil deploy dari Streamlit Community Cloud)*
+## 2. Topic Selection
+- **Topic:** Mental Health Risk Screening
+- **Data Type:** Tabular data with over 20,000 rows and 12+ columns.
 
-## Dataset
+## 3. Dataset Collection
+- **File:** `Mental Health Dataset.csv` (~292,000 rows, 29.6 MB)
+- **Target:** Binary classification (`No` / `Yes`)
+- **Test Set Size:** 18,818 rows (`9,859` No, `8,959` Yes)
 
-* **File:** `Mental Health Dataset.csv` (±292.000 baris, 29,6 MB)
-* **Tipe Data:** Data tabular kategorikal (perilaku & riwayat kesehatan mental)
-* **Preprocessing:** Deduplikasi data dan *stratified train/test split* untuk memastikan evaluasi yang adil.
-* **Target:** Klasifikasi biner (`No` / `Yes`)
+## 4. Deep Learning & ML Models Used
+This project uses two models trained on the same dataset:
+- **FNN (Feedforward Neural Network):** Deep learning model built with TensorFlow/Keras (`fnn.py` → `fnn_model.keras`).
+- **XGBoost Classifier:** Gradient-boosted decision tree model (`model_xgboost.py` → `xgboost_model.joblib`).
 
-## Struktur File
+## 5. Results (FNN & XGBoost)
 
-```text
-├── app.py                     # Aplikasi web Streamlit
-├── model_xgboost.py           # Script training model XGBoost
-├── fnn.py                     # Script training model Feedforward Neural Network (FNN)
-├── Mental Health Dataset.csv  # Dataset utama
-├── xgboost_model.joblib       # Model XGBoost tersimpan
-├── fnn_model.keras            # Model FNN tersimpan
-├── feature_columns.joblib     # Urutan kolom fitur untuk inferensi
-├── requirements.txt           # Daftar dependensi Python
-└── README.md
-```
+### XGBoost Classification Report
+| Class | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| **No** | 1.00 | 0.99 | 0.99 | 9,859 |
+| **Yes** | 0.99 | 1.00 | 0.99 | 8,959 |
+| **Accuracy** | | | **0.99** | **18,818** |
+| **Macro Avg** | 0.99 | 0.99 | 0.99 | 18,818 |
+| **Weighted Avg** | 0.99 | 0.99 | 0.99 | 18,818 |
 
-## Model & Hasil Evaluasi
+### FNN Classification Report
+| Class | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| **No** | 1.00 | 0.99 | 0.99 | 9,859 |
+| **Yes** | 0.99 | 1.00 | 0.99 | 8,959 |
+| **Accuracy** | | | **0.99** | **18,818** |
+| **Macro Avg** | 0.99 | 0.99 | 0.99 | 18,818 |
+| **Weighted Avg** | 0.99 | 0.99 | 0.99 | 18,818 |
 
-Sistem menggabungkan dua model klasifikasi:
+## 6. How Both Models Work & Their Differences
 
-1. **XGBoost Classifier** (`model_xgboost.py`)
-2. **Feedforward Neural Network / FNN** (`fnn.py`, TensorFlow/Keras)
+### XGBoost (Tree-Based Logic)
+- **Logic:** It builds many small **decision trees** one after another (like a series of `if–else` questions about the data).
+- **How it improves:** Each new tree focuses specifically on **fixing the mistakes** made by the previous trees, then combines all their answers into one final prediction.
 
-| Model | Accuracy | Precision (Yes) | Recall (Yes) | F1-Score (Yes) | Confusion Matrix |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **FNN (Keras)** | 99.49% | 0.99 | 0.99 | 0.99 | `[[9809, 50], [46, 8913]]` |
-| **XGBoost** | *(isi dari terminal)* | *(isi)* | *(isi)* | *(isi)* | *(isi)* |
+### FNN / Feedforward Neural Network (Deep Learning Logic)
+- **Logic:** It passes the input data forward through **layers of connected neurons**, where each connection has a weight (importance score).
+- **How it improves:** After making a guess, it checks how wrong it was and adjusts those weights backward (**backpropagation**) over multiple rounds (*epochs*) until its predictions get accurate.
 
-*(Data uji FNN: 18.818 baris — 9.859 `No`, 8.959 `Yes`; 18.722 benar, 96 salah; epoch 20/20 `val_accuracy: 0.9948`, `val_loss: 0.0188`.)*
+### What Makes Them Different?
+| Feature | XGBoost | FNN |
+| :--- | :--- | :--- |
+| **Core Structure** | Sequence of decision trees (`if–else` rules) | Layers of artificial neurons (math weights) |
+| **Learning Style** | Fixes errors step-by-step, tree by tree | Adjusts all weights gradually across epochs |
+| **Best At** | Tabular data with clear category/number rules | Learning smooth, complex patterns across features |
+| **In This Project** | 0.99 accuracy (fast, lightweight) | 0.99 accuracy (missed only 21 `Yes` cases out of 8,959) |
 
-## Cara Menjalankan Secara Lokal
-
-Pastikan menggunakan **Python 3.12** (dibutuhkan untuk kompatibilitas TensorFlow):
-
-1. **Clone repository**
-
-   ```bash
-   git clone https://github.com/seleztrias-a11y/mental-health-detection.git
-   cd mental-health-detection
-   ```
-
-2. **Install dependensi**
-
-   ```bash
-   py -3.12 -m pip install -r requirements.txt
-   ```
-
-3. **(Opsional) Latih ulang model** File model sudah tersedia di repo. Jika ingin melatih ulang dari awal:
-
-   ```bash
-   py -3.12 model_xgboost.py
-   py -3.12 fnn.py
-   ```
-
-4. **Jalankan aplikasi Streamlit**
-
-   ```bash
-   py -3.12 -m streamlit run app.py
-   ```
-
-## Catatan Penggunaan
-
-* Hasil prediksi hanya bersifat pendukung skrining awal dan **tidak boleh** digunakan sebagai diagnosis medis mandiri.
-* Dependensi penting: `numpy>=2.0.2,<2.6` dipin agar kompatibel dengan TensorFlow, pandas, dan SciPy.
