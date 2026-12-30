@@ -3,7 +3,7 @@
 A simple web app using machine learning and deep learning to screen mental health risk from tabular behavioral data.
 
 ## 1. Streamlit Link
-- **Live Demo:** https://YOUR-APP-NAME.streamlit.app *(replace with your Streamlit Community Cloud link)*
+- **Live Demo:** https://mental-health-detection-d4s74552ddy6tw9edd4g4c.streamlit.app/
 
 ## 2. Topic Selection
 - **Topic:** Mental Health Risk Screening
